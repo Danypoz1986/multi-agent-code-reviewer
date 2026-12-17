@@ -119,6 +119,9 @@ The `reports/` directory is created during execution and excluded from version c
 
 A compatible GPU is recommended but not required.
 
+> **Note:** The project has been tested on Windows.
+> Linux and macOS compatibility has not been verified.
+
 ### Clone the Repository
 
 ```bash
