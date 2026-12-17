@@ -34,17 +34,20 @@ flowchart TD
     E --> F[Normalized Findings]
     F --> G[Pytest Execution]
     G --> H[JUnit XML Parsing]
-    H --> I[CrewAI Multi-Agent Review]
-    I --> J[Code Analyst]
-    I --> K[Security Reviewer]
-    I --> L[Test Engineer]
-    J --> M[Lead Reviewer]
-    K --> M
-    L --> M
-    M --> N[Report Builder]
-    F --> N
-    H --> N
-    N --> O[Final Markdown Report]
+
+    H --> I
+
+    subgraph CrewAI[CrewAI Sequential Multi-Agent Review]
+        direction TB
+        I[Code Analyst - Qwen 3B] --> J[Security Reviewer - Qwen 3B]
+        J --> K[Test Engineer - Qwen 3B]
+        K --> L[Lead Reviewer - Qwen 7B]
+    end
+
+    L --> M[Report Builder]
+    F --> M
+    H --> M
+    M --> N[Final Markdown Report]
 ```
 
 ## AI Agents
@@ -115,6 +118,13 @@ The `reports/` directory is created during execution and excluded from version c
 - Sufficient RAM and storage for the local language models
 
 A compatible GPU is recommended but not required.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Danypoz1986/multi-agent-code-reviewer.git
+cd multi-agent-code-reviewer
+```
 
 ### Create a Virtual Environment
 
@@ -225,6 +235,8 @@ The expected behavior for empty inputs depends on the intended function contract
 
 The demonstration failures are intentional and are separate from the application's own unit test suite.
 
+[View the generated demonstration report](docs/sample_report.md)
+
 ## Evidence-Based Reporting
 
 A central design decision is to separate tool-generated evidence from AI-generated interpretation.
@@ -280,5 +292,3 @@ This project was developed to explore practical applications of:
 Daniel Pozzoli
 
 Bachelor of Business Administration — Business Information Technology, Laurea University of Applied Sciences.
-
-[View the generated demonstration report](docs/sample_report.md)
